@@ -35,9 +35,11 @@ export async function POST(req: NextRequest) {
     });
 
     return NextResponse.json({ ok: true }, { status: 201 });
-  } catch {
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err);
+    console.error("[register] Error:", msg);
     return NextResponse.json(
-      { error: "Error interno del servidor." },
+      { error: `Error al registrar: ${msg.slice(0, 200)}` },
       { status: 500 }
     );
   }

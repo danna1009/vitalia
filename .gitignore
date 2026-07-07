@@ -1,0 +1,35 @@
+# dependencies
+node_modules/
+
+# next.js
+.next/
+out/
+
+# env files (contain real secrets, never commit)
+.env
+.env.local
+.env*.local
+
+# prisma
+prisma/dev.db
+prisma/dev.db-journal
+
+# typescript
+tsconfig.tsbuildinfo
+next-env.d.ts
+
+# logs
+*.log
+dev-server.log
+
+# misc
+.DS_Store
+*.pem
+*.lnk
+.claude/settings.local.json
+
+# python service (kept out of the GitHub repo; flyctl deploys it directly from disk)
+service/.venv/
+service/__pycache__/
+service/checkpoints/
+service/*.log

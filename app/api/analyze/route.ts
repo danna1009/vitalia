@@ -9,7 +9,7 @@ import { encryptField } from "@/lib/crypto";
 // el modelo U-Net+ResNet50 (segmentacion) y ResNet18 (clasificacion) del
 // proyecto (ver Seccion 3.1 del documento). El orden coincide con
 // full_dataset.class_to_idx del notebook de entrenamiento.
-export const WOUND_CLASSES = [
+const WOUND_CLASSES = [
   "Abrasion",
   "Hematoma",
   "Quemadura",
@@ -19,7 +19,7 @@ export const WOUND_CLASSES = [
   "Herida punzante",
 ] as const;
 
-export type WoundClass = (typeof WOUND_CLASSES)[number];
+type WoundClass = (typeof WOUND_CLASSES)[number];
 
 const INFERENCE_SERVICE_URL =
   process.env.INFERENCE_SERVICE_URL || "http://localhost:8000";

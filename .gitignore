@@ -33,3 +33,6 @@ service/.venv/
 service/__pycache__/
 service/checkpoints/
 service/*.log
+
+.vercel
+.env*
